@@ -5,7 +5,7 @@ import { to } from "@/lib/site"
 
 const PROMPT = `Write a Chemlean program for the science I describe.
 
-First read the language reference: https://tinyhumansai.github.io/litmas/llms.txt
+First read the language reference: https://tinyhumansai.github.io/totum/llms.txt
 
 Save the program as a file ending in .chem.py, then check it:
 

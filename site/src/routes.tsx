@@ -140,7 +140,7 @@ export const missing: Route = {
   },
 }
 
-/** The route for an address such as `/litmas/library/gases/`. */
+/** The route for an address such as `/totum/library/gases/`. */
 export function routeFor(address: string): Route {
   const path = `/${address.slice(import.meta.env.BASE_URL.length)}`
   const whole = path.endsWith("/") ? path : `${path}/`

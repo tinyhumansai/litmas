@@ -13,9 +13,9 @@ the universe. Your own programs can build on any of them.
 Chemlean is written inside Python, so if you can read a little Python you can read it. Programs are
 files whose names end in `.chem.py`.
 
-- [Learn it](https://tinyhumansai.github.io/litmas/learn/) in fifteen minutes
-- [Try it in your browser](https://tinyhumansai.github.io/litmas/play/), with nothing to install
-- [Read the documentation](https://tinyhumansai.github.io/litmas/)
+- [Learn it](https://tinyhumansai.github.io/totum/learn/) in fifteen minutes
+- [Try it in your browser](https://tinyhumansai.github.io/totum/play/), with nothing to install
+- [Read the documentation](https://tinyhumansai.github.io/totum/)
 - [Ask and share in the forum](https://github.com/tinyhumansai/chemlean/discussions), or
   [talk to us on Discord](https://discord.tinyhumans.ai/)
 
@@ -522,7 +522,7 @@ explains why, and the [roadmap](https://github.com/tinyhumansai/chemlean/blob/ma
 ## Use it with an agent
 
 The whole language fits on one page, which is published as plain text at
-[`llms.txt`](https://tinyhumansai.github.io/litmas/llms.txt). Give that to your agent. The checker
+[`llms.txt`](https://tinyhumansai.github.io/totum/llms.txt). Give that to your agent. The checker
 prints problems as `file:line: error: message` and exits with code 1. It reports every false claim
 in one run, so an agent can fix them all before it tries again.
 
