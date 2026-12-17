@@ -55,6 +55,14 @@ def _weak_gravity(period, half_length, pull):
     return _weak(pull, half_length)
 
 
+def _collinear(m1, m2, m3, r12, r23):
+    """Three positive masses on a line in order 1-2-3, with Newtonian gravity."""
+    shortest = r12 if r12 < r23 else r23
+    return (m1 > 0 * m1 and m2 > 0 * m2 and m3 > 0 * m3
+            and r12 > 0 * r12 and r23 > 0 * r23
+            and _weak(m1 + m2 + m3, shortest))
+
+
 def orbit_period(half_length, pull):
     """How long one orbit takes, whatever its shape."""
     return 2 * pi * sqrt(half_length**3 / pull)
@@ -64,6 +72,21 @@ def orbit_period(half_length, pull):
 def kepler_third(period, half_length, pull):
     """The period squared grows as the cube of the size of the orbit."""
     return agrees(period**2 * pull, 4 * pi**2 * half_length**3)
+
+
+@law(when=_collinear)
+def collinear_three_body_ratio(m1, m2, m3, r12, r23):
+    """For three masses m1, m2, m3 on a line in order 1-2-3,
+    there is exactly one positive ratio r23/r12 such that the
+    configuration maintains its shape under Newtonian gravity
+    (the Lagrange-Euler collinear solution).
+    The ratio satisfies the Euler quintic equation:
+    (m1+m2)(r23/r12)^5 + (3m1+2m2)(r23/r12)^4 + (3m1+m2)(r23/r12)^3
+    = (m2+3m3)(r23/r12)^2 + (2m2+3m3)(r23/r12) + (m2+m3)."""
+    rho = r23 / r12
+    lhs = (m1 + m2) * rho**5 + (3*m1 + 2*m2) * rho**4 + (3*m1 + m2) * rho**3
+    rhs = (m2 + 3*m3) * rho**2 + (2*m2 + 3*m3) * rho + (m2 + m3)
+    return agrees(lhs, rhs)
 
 
 def distance_at(path, angle):
@@ -273,3 +296,12 @@ def the_ellipse_has_the_right_ends():
         and agrees(near + far, 2 * path.half_length)
         and near < distance_at(path, pi / 2) < far
     )
+
+
+@theorem
+def three_equal_masses_balance_at_equal_distances():
+    """Three equal masses on a line balance when the middle one is
+    halfway between the two outer ones, so r23/r12 = 1."""
+    m = quantity("1 m^3 s^-2")
+    r = quantity("1 au")
+    return collinear_three_body_ratio(m, m, m, r, r)
