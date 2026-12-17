@@ -212,6 +212,7 @@ checks that the library tries every law here both inside its range and outside i
 | `hooke` | `solids` | The solid stretches by less than a thousandth. |
 | `dulong_petit` | `solids` | The solid is warmer than its Einstein temperature. |
 | `matches_simulation` | `electron_gas` | The spacing is at most 100 Bohr radii. At about that, electrons settle into a crystal. |
+| `collinear_three_body_ratio` | `orbits` | Three positive masses on a line in order 1-2-3, with Newtonian gravity. |
 | `stokes_drag` | `viscous_flow` | The fluid must flow far more smoothly than in a tap: a Reynolds number below 0.1. |
 | `faxen_force` | `uneven_flow` | The ball creeps: the Reynolds number of its speed against the fluid is below 0.1. |
 | `faxen_torque` | `uneven_flow` | The ball turns slowly against the fluid: the Reynolds number of its rim is below 0.1. |
